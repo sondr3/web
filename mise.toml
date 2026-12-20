@@ -1,3 +1,27 @@
 [tools]
-node = "26"
-pnpm = "latest"
+biome = "latest"
+"github:sondr3/statisk" = "0.4.1"
+stylua = "latest"
+
+[settings]
+lockfile = true
+
+[tasks.build]
+description = "Build the site into _dist/"
+run = "statisk build"
+
+[tasks.dev]
+description = "Serve the site and rebuild on changes"
+run = "statisk dev"
+
+[tasks.check]
+description = "Build the site without writing anything"
+run = "statisk check"
+
+[tasks.format]
+description = "Format the stylesheets, scripts and Lua configuration"
+run = ["biome format --write", "stylua ."]
+
+[tasks.lint]
+description = "Lint the stylesheets and scripts and check all formatting"
+run = ["biome ci", "stylua --check ."]
